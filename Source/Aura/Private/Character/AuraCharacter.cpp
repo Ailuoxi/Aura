@@ -44,6 +44,7 @@ int32 AAuraCharacter::GetCharacterLevel()
 	return AuraPlayerState->GetPlayerLevel();
 }
 
+
 void AAuraCharacter::InitAbilityActorInfo()
 {
 	AAuraPlayerState* AuraPlayerState = Cast<AAuraPlayerState>(GetPlayerState());

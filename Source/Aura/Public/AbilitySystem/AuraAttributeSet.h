@@ -133,6 +133,13 @@ public:
 	FGameplayAttributeData MaxMana; 
 	ATTRIBUTE_ACCESSORS(UAuraAttributeSet, MaxMana)
 	
+	//Meta 属性
+	UPROPERTY(BlueprintReadOnly,Category="Meta Attributes")
+	FGameplayAttributeData IncomingDamage;
+	ATTRIBUTE_ACCESSORS(UAuraAttributeSet,IncomingDamage)
+	
+	
+	
 	//复制时调用函数
 	UFUNCTION()
 	void OnRep_Strength(FGameplayAttributeData& OldStrength) const;
@@ -185,4 +192,5 @@ public:
 private:
 	void SetEffectProperties(const struct FGameplayEffectModCallbackData& Data,FEffectProperties& Props) const;
 	void InitTagtoAttributeMap();
+	void ShowDamageText(float Damage,FEffectProperties& Props);
 };

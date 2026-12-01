@@ -40,6 +40,10 @@ public:
 	FGameplayTag Input_3;
 	FGameplayTag Input_4;
 	
+	
+	FGameplayTag Damage;
+	
+	FGameplayTag Effect_HitReact; 
 protected:
 	
 private:

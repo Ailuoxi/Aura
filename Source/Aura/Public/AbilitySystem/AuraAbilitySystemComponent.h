@@ -19,9 +19,14 @@ class AURA_API UAuraAbilitySystemComponent : public UAbilitySystemComponent
 public:
 	void AbilityActorInfoSet();
 	
-	void AddGameplayAbilities(TArray<TSubclassOf<UAuraGameplayAbility>> Abilities);
+	void AddGameplayAbilities(TArray<TSubclassOf<UAuraGameplayAbility>> StartAbilities);
 	
 	FEffectAssetTagContainer EffectAssetTagContainer;
+	
+	void AbilityInputTagHeld(const FGameplayTag InputTag);
+	void AbilityInputTagReleased(const FGameplayTag InputTag);
+	
 protected:
-	void EffectApplied(UAbilitySystemComponent* ASC, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle EffectHandle);
+	UFUNCTION(Client,Reliable)
+	void ClientEffectApplied(UAbilitySystemComponent* ASC, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle EffectHandle);
 };

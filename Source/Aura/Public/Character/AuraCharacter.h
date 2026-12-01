@@ -21,6 +21,7 @@ public:
 	
 	/*ICombatInterface*/
 	virtual int32 GetCharacterLevel() override;
+
 	
 private:
 	virtual void InitAbilityActorInfo() override;

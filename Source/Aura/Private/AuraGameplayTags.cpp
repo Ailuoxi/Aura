@@ -114,4 +114,13 @@ void FAuraGameplayTags::InitializeNativeGameplayTags()
 	FString("Tag for 4 Button")
 	);
 	
+	GameplayTags.Damage=UGameplayTagsManager::Get().AddNativeGameplayTag(
+	FName("Damage"),
+	FString("Damage")
+	);
+	
+	GameplayTags.Effect_HitReact=UGameplayTagsManager::Get().AddNativeGameplayTag(
+	FName("Effect.HitReact"),
+	FString("Hit React")
+	);
 }

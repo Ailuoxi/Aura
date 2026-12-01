@@ -8,6 +8,9 @@
 #include "GameplayEffectExtension.h"
 #include "../../../../../../../Source/Runtime/Engine/Public/Net/UnrealNetwork.h"
 #include "GameFramework/Character.h"
+#include "Interaction/CombatInterface.h"
+#include "Kismet/GameplayStatics.h"
+#include "Player/AuraPlayerController.h"
 
 
 UAuraAttributeSet::UAuraAttributeSet()
@@ -72,7 +75,46 @@ void UAuraAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffectMo
 	{
 		SetMana(FMath::Clamp(GetMana(),0.f,GetMaxMana()));
 	}
+	if (Data.EvaluatedData.Attribute == GetIncomingDamageAttribute())
+	{
+		const float LocalIncomingDamage=GetIncomingDamage();
+		SetIncomingDamage(0.f);
+		if (LocalIncomingDamage>0.f)
+		{
+			const float NewHealth = GetHealth() - LocalIncomingDamage;
+			SetHealth(FMath::Clamp(NewHealth,0.f,GetMaxHealth()));
+			bool bDeath = NewHealth<=0;
+			if (bDeath)
+			{
+				if(ICombatInterface* Target=Cast<ICombatInterface>(Props.TargetAvatarActor))
+				{
+					Target->Die();
+				}
+			}else
+			{
+				FGameplayTagContainer AbilityTag;
+				AbilityTag.AddTag(FAuraGameplayTags::Get().Effect_HitReact);
+				Props.TargetASC->TryActivateAbilitiesByTag(AbilityTag);
+			}
+			
+			ShowDamageText(LocalIncomingDamage,Props);
+		}
+	}
+	
 }
+
+void UAuraAttributeSet::ShowDamageText(float Damage, FEffectProperties& Props)
+{
+	if (Props.SourceAvatarActor!=Props.TargetAvatarActor)
+	{
+		if(AAuraPlayerController* PC=Cast<AAuraPlayerController>(UGameplayStatics::GetPlayerController(Props.SourceCharacter,0)))
+		{
+			PC->ShowDamageText(Damage,Props.TargetCharacter);
+		}
+ 				
+	}
+}
+
 
 void UAuraAttributeSet::SetEffectProperties(const struct FGameplayEffectModCallbackData& Data, FEffectProperties& Props) const
 {
@@ -121,6 +163,7 @@ void UAuraAttributeSet::InitTagtoAttributeMap()
 	TagToAttributeMap.Add(NativeTags.Attribute_Secondary_MaxMana,GetMaxManaAttribute);
 	
 }
+
 
 void UAuraAttributeSet::OnRep_Strength(FGameplayAttributeData& OldStrength) const
 {
